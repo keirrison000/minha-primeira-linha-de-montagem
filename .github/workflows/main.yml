@@ -1,0 +1,37 @@
+# nome da nossa fabrica automatizada
+name: Minha primeira linha de montagem
+
+# define quando a fabrica deve começar a funcionar
+on:
+  # Sempre que alguém enviar peças novas (push) para o repositório
+  push:
+    # A fábrica só funciona se o envio acontecer na linha principal de produção (branch main)
+    branches: [ main ]
+
+# Área onde ficam as estações de trabalho na fábrica
+jobs:
+
+  # Nome da estação principal da linha de montagem
+  build-e-teste:
+
+    # Define qual máquina/robô será usado na fábrica
+    # Aqui estamos usando um computador Linux Ubuntu criado pelo GitHub
+    runs-on: ubuntu-latest
+
+    # Lista de tarefas que os robôs executarão
+    steps:
+
+      # Primeira tarefa:
+      # O robô pega o chassi do carro, ou seja, baixa o código-fonte do projeto
+      - name: 1. Pegar o chassi do carro (código-fonte)
+        run: echo "Baixando o código-fonte do projeto..."
+
+      # Segunda tarefa:
+      # A estação de montagem tenta montar o carro/projeto
+      - name: 2. Estação de build (Montagem)
+        run: echo "Montando o projeto..."
+
+      # Terceira tarefa:
+      # O setor de qualidade verifica se tudo funciona corretamente
+      - name: 3. Estação de teste (Controle de qualidade)
+        run: echo "Rodando os testes automatizados... Verificando se a porta abre e fecha!"
